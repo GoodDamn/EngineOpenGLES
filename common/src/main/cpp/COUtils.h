@@ -12,6 +12,13 @@ namespace math {
     typedef std::array<float, 4> COVector4;
     typedef std::array<COVector4, 4> COMatrix4x4;
     
+    static float matrixIdentity[4][4] = {
+        {1.0f, 0.0f, 0.0f, 0.0f},
+        {0.0f, 1.0f, 0.0f, 0.0f},
+        {0.0f, 0.0f, 1.0f, 0.0f},
+        {0.0f, 0.0f, 0.0f, 1.0f}
+    };
+    
     void multiplyMatrix(
         COMatrix4x4* matrixLeft,
         COMatrix4x4* matrixRight,
@@ -22,6 +29,10 @@ namespace math {
         COMatrix4x4* matrix,
         COVector4* vector,
         COVector4* result
+    );
+    
+    void matrixMakeIdentity(
+        COMatrix4x4* input
     );
 }
 

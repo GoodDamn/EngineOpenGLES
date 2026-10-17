@@ -19,8 +19,13 @@ Java_good_damn_common_matrices_COMatrix4x4_createMatrix(
     JNIEnv *env,
     jobject thiz
 ) {
+    auto* created = new math::COMatrix4x4();
+    math::matrixMakeIdentity(
+        created
+    );
+    
     return asPointer(
-        new math::COMatrix4x4()
+        created
     );
 }
 extern "C"

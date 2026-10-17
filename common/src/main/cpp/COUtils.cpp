@@ -32,4 +32,16 @@ namespace math {
             }
         }
     }
+    
+    void matrixMakeIdentity(
+        COMatrix4x4* input
+    ) {
+        COVector4* arr = input->data();
+        for (uint8_t i = 0; i < input->size(); i++) {
+            float* v = arr[i].data();
+            for (uint8_t j = 0; j < arr[i].size(); j++) {
+                v[j] = matrixIdentity[i][j];
+            }
+        }
+    }
 }
