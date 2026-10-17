@@ -12,6 +12,7 @@ import android.util.Log
 import good.damn.apigl.GLApi
 import good.damn.common.COHandlerGl
 import good.damn.common.COIRunnableBounds
+import good.damn.common.matrices.COMatrix4x4
 import good.damn.common.utils.COUtilsFile
 import good.damn.engine.ASObject3d
 
@@ -120,6 +121,9 @@ class APRendererNew(
             glApi.releaseVertexAttribute(
                 vertexAttribute
             );
+
+            val matrixProjection = COMatrix4x4()
+            val matrixModel = COMatrix4x4()
 
             glHandler.registerCycleTask(
                 object: COIRunnableBounds {
