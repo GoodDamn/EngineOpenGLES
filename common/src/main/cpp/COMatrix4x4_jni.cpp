@@ -44,21 +44,25 @@ JNIEXPORT void JNICALL
 Java_good_damn_common_matrices_COMatrix4x4_multiplyMatrix(
     JNIEnv *env,
     jobject thiz,
-    jlong ptr1,
-    jlong ptr2
+    jlong ptrLeft,
+    jlong ptrRight,
+    jlong ptrResult
 ) {
     auto* matrixLeft = asPointer<math::COMatrix4x4>(
-        ptr1
+        ptrLeft
     );
     
     auto* matrixRight = asPointer<math::COMatrix4x4>(
-        ptr2
+        ptrRight
     );
     
-    math::COMatrix4x4 result;
+    auto* matrixResult = asPointer<math::COMatrix4x4>(
+        ptrResult
+    );
+    
     math::multiplyMatrix(
         matrixLeft,
         matrixRight,
-        &result
+        matrixResult
     );
 }

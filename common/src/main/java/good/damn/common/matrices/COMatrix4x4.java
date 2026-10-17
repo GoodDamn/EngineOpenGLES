@@ -17,11 +17,13 @@ public final class COMatrix4x4 {
     }
 
     public final void multiplyMatrix(
-        @NonNull final COMatrix4x4 matrix
+        @NonNull final COMatrix4x4 matrixRight,
+        @NonNull final COMatrix4x4 result
     ) {
         multiplyMatrix(
             mPointer,
-            matrix.mPointer
+            matrixRight.mPointer,
+            result.mPointer
         );
     }
 
@@ -32,8 +34,9 @@ public final class COMatrix4x4 {
     private native long createMatrix();
 
     private native void multiplyMatrix(
-        long ptr1,
-        long ptr2
+        long ptrMatrixLeft,
+        long ptrMatrixRight,
+        long ptrMatrixResult
     );
 
     private native void releaseMatrix(
