@@ -5,43 +5,55 @@
 #include "COUtils.h"
 
 namespace math {
+    
+    
+    float* createMatrix() {
+        return new float[math::ROWS * math::COLUMNS];
+    }
+    
     void multiplyMatrix(
-        COMatrix4x4* matrixLeft,
-        COMatrix4x4* matrixRight,
-        COMatrix4x4* result
+        float* matrixLeft,
+        float* matrixRight,
+        float* result
     ) {
         for (int i = 0; i < 4; ++i) {
             for (int j = 0; j < 4; ++j) {
-                (*result)[i][j] = 0.0f;
+                int ii = i * math::COLUMNS + j;
+                result[ii] = 0.0f;
                 for (int k = 0; k < 4; ++k) {
-                    (*result)[i][j] += (*matrixLeft)[k][j] * (*matrixRight)[i][k];
+                    result[ii] += matrixLeft[k * math::COLUMNS + j] * matrixRight[i * math::COLUMNS + k];
                 }
             }
         }
     }
     
     void multiplyVector(
-        COMatrix4x4* matrix,
-        COVector4* vector,
-        COVector4* result
+        float* matrix,
+        float* vector,
+        float* result
     ) {
         for (int i = 0; i < 4; ++i) {
-            (*result)[i] = 0;
+            result[i] = 0;
             for (int k = 0; k < 4; ++k) {
-                (*result)[i] += (*matrix)[k][i] * (*vector)[k];
+                result[i] += matrix[k * math::COLUMNS + i] * vector[k];
             }
         }
     }
     
     void matrixMakeIdentity(
-        COMatrix4x4* input
+        float* input
     ) {
-        COVector4* arr = input->data();
-        for (uint8_t i = 0; i < input->size(); i++) {
-            float* v = arr[i].data();
-            for (uint8_t j = 0; j < arr[i].size(); j++) {
-                v[j] = matrixIdentity[i][j];
-            }
-        }
+        std::memcpy(
+            input,
+            matrixIdentity,
+            sizeof(matrixIdentity)
+        );
+    }
+    
+    void releaseMatrix(
+        float* input
+    ) {
+        delete[] input;
+        input = nullptr;
     }
 }

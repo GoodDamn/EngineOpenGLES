@@ -3,6 +3,7 @@ package good.damn.wrapper.controllers;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import good.damn.common.matrices.COMatrix4x4;
 import good.damn.wrapper.models.APMVrParams;
 
 public final class APControllerVr {
@@ -87,13 +88,22 @@ public final class APControllerVr {
         );
     }
 
-    public final void getPose(
+    public final void extractMVPMatrix(
         @NonNull final float[] matrixPoseOut,
-        final int indexEye
+        @NonNull final COMatrix4x4 matrixModel
     ) {
-        getPose(
+        extractMVPMatrix(
             mRef,
             matrixPoseOut,
+            matrixModel.getPointer()
+        );
+    }
+
+    public final void setViewProjectionMatrix(
+        final int indexEye
+    ) {
+        setViewProjectionMatrix(
+            mRef,
             indexEye
         );
     }
@@ -131,10 +141,15 @@ public final class APControllerVr {
         float z
     );
 
-    private native void getPose(
+    private native void setViewProjectionMatrix(
+        long nativeApp,
+        int indexEye
+    );
+
+    private native void extractMVPMatrix(
         long nativeApp,
         float[] matrixPose,
-        int indexEye
+        long ptrMatrixModel
     );
 
     private native void nativeOnDestroy(long nativeApp);

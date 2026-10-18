@@ -26,98 +26,107 @@
       Java_good_damn_wrapper_controllers_APControllerVr_##method_name
 
 namespace {
-
-inline jlong jptr(ndk_hello_cardboard::HelloCardboardApp* native_app) {
-  return reinterpret_cast<intptr_t>(native_app);
-}
-
-inline ndk_hello_cardboard::HelloCardboardApp* native(jlong ptr) {
-  return reinterpret_cast<ndk_hello_cardboard::HelloCardboardApp*>(ptr);
-}
-
-JavaVM* javaVm;
-
+    
+    inline jlong asPointer(void *native_app) {
+        return reinterpret_cast<intptr_t>(native_app);
+    }
+    
+    template<typename T>
+    inline T *asPointer(jlong ptr) {
+        return reinterpret_cast<T *>(ptr);
+    }
+    
+    inline ndk_hello_cardboard::HelloCardboardApp *native(jlong ptr) {
+        return asPointer<ndk_hello_cardboard::HelloCardboardApp>(ptr);
+    }
+    
+    JavaVM *javaVm;
+    
 }  // anonymous namespace
 
 extern "C" {
 
-JNIEXPORT jint JNI_OnLoad(JavaVM* vm, void* /*reserved*/) {
-  javaVm = vm;
-  return JNI_VERSION_1_6;
+JNIEXPORT jint JNI_OnLoad(JavaVM *vm, void * /*reserved*/) {
+    javaVm = vm;
+    return JNI_VERSION_1_6;
 }
 
 JNI_METHOD(jlong, nativeOnCreate)
-(JNIEnv* /*env*/,
-    jobject obj,
-    jfloat interLensDistance,
-    jfloat trayToLensDistance,
-    jfloat screenToLensDistance,
-    jfloatArray fovHalfDegrees,
-    jfloatArray distortionCoeffs,
-    jobject instanceDrawer
+(JNIEnv * /*env*/,
+ jobject obj,
+ jfloat interLensDistance,
+ jfloat trayToLensDistance,
+ jfloat screenToLensDistance,
+ jfloatArray fovHalfDegrees,
+ jfloatArray distortionCoeffs,
+ jobject instanceDrawer
 ) {
-  return jptr(new ndk_hello_cardboard::HelloCardboardApp(
-      javaVm,
-      obj,
-      interLensDistance,
-      trayToLensDistance,
-      screenToLensDistance,
-      fovHalfDegrees,
-      distortionCoeffs,
-      instanceDrawer
-      ));
+    return asPointer(new ndk_hello_cardboard::HelloCardboardApp(
+        javaVm,
+        obj,
+        interLensDistance,
+        trayToLensDistance,
+        screenToLensDistance,
+        fovHalfDegrees,
+        distortionCoeffs,
+        instanceDrawer
+    ));
 }
 
 JNI_METHOD(void, nativeOnDestroy)
-(JNIEnv* /*env*/, jobject /*obj*/, jlong native_app) {
-  delete native(native_app);
+(JNIEnv * /*env*/, jobject /*obj*/, jlong native_app) {
+    delete native(native_app);
 }
 
 JNI_METHOD(void, nativeOnDrawFrame)
-(JNIEnv* env, jobject /*obj*/, jlong native_app) {
-  native(native_app)->OnDrawFrame(
-      env
-  );
+(JNIEnv *env, jobject /*obj*/, jlong native_app) {
+    native(native_app)->OnDrawFrame(
+        env
+    );
 }
 
 JNI_METHOD(void, nativeOnPause)
-(JNIEnv* /*env*/, jobject /*obj*/, jlong native_app) {
-  native(native_app)->OnPause();
+(JNIEnv * /*env*/, jobject /*obj*/, jlong native_app) {
+    native(native_app)->OnPause();
 }
 
 JNI_METHOD(void, nativeOnResume)
-(JNIEnv* /*env*/, jobject /*obj*/, jlong native_app) {
-  native(native_app)->OnResume();
+(JNIEnv * /*env*/, jobject /*obj*/, jlong native_app) {
+    native(native_app)->OnResume();
 }
 
 JNI_METHOD(void, nativeSetScreenParams)
-(JNIEnv* /*env*/, jobject /*obj*/,
-        jlong native_app,
-        jint width,
-        jint height,
-        jfloat xdpi,
-        jfloat ydpi
+(JNIEnv * /*env*/, jobject /*obj*/,
+ jlong native_app,
+ jint width,
+ jint height,
+ jfloat xdpi,
+ jfloat ydpi
 ) {
-  native(native_app)->SetScreenParams(
-          width, height, xdpi, ydpi
-          );
+    native(native_app)->SetScreenParams(
+        width, height, xdpi, ydpi
+    );
 }
 
 }  // extern "C"
 
 extern "C"
 JNIEXPORT void JNICALL
-Java_good_damn_wrapper_controllers_APControllerVr_getPose(
+Java_good_damn_wrapper_controllers_APControllerVr_extractMVPMatrix(
     JNIEnv *env,
     jobject thiz,
     jlong native_app,
     jfloatArray matrixPoseOut,
-    jint index_eye
+    jlong ptrMatrixModel
 ) {
-    native(native_app)->getPose(
-            env,
-            matrixPoseOut,
-            index_eye
+    auto* model = asPointer<float>(
+        ptrMatrixModel
+    );
+    
+    native(native_app)->extractMVPMatrix(
+        env,
+        model,
+        matrixPoseOut
     );
 }
 extern "C"
@@ -132,5 +141,17 @@ Java_good_damn_wrapper_controllers_APControllerVr_setPosition(
 ) {
     native(native_app)->setPosition(
         x, y, z
+    );
+}
+extern "C"
+JNIEXPORT void JNICALL
+Java_good_damn_wrapper_controllers_APControllerVr_setViewProjectionMatrix(
+    JNIEnv *env,
+    jobject thiz,
+    jlong native_app,
+    jint index_eye
+) {
+    native(native_app)->setCurrentViewProjectionMatrix(
+        index_eye
     );
 }

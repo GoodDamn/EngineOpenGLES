@@ -8,31 +8,36 @@
 #include <array>
 
 namespace math {
+    static const uint8_t ROWS = 4;
+    static const uint8_t COLUMNS = 4;
     
-    typedef std::array<float, 4> COVector4;
-    typedef std::array<COVector4, 4> COMatrix4x4;
-    
-    static float matrixIdentity[4][4] = {
+    static float matrixIdentity[ROWS][COLUMNS] = {
         {1.0f, 0.0f, 0.0f, 0.0f},
         {0.0f, 1.0f, 0.0f, 0.0f},
         {0.0f, 0.0f, 1.0f, 0.0f},
         {0.0f, 0.0f, 0.0f, 1.0f}
     };
     
+    float* createMatrix();
+    
     void multiplyMatrix(
-        COMatrix4x4* matrixLeft,
-        COMatrix4x4* matrixRight,
-        COMatrix4x4* result
+        float* matrixLeft,
+        float* matrixRight,
+        float* result
     );
     
     void multiplyVector(
-        COMatrix4x4* matrix,
-        COVector4* vector,
-        COVector4* result
+        float* matrix,
+        float* vector,
+        float* result
     );
     
     void matrixMakeIdentity(
-        COMatrix4x4* input
+        float* input
+    );
+    
+    void releaseMatrix(
+        float* input
     );
 }
 

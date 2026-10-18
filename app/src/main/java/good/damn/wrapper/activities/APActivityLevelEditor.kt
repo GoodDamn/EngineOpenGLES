@@ -191,12 +191,9 @@ APIRequestUserContent {
             resources.displayMetrics
         )
 
-        val cameraMatrixPose = FloatArray(16)
-
         mControllerVr.create(
             APRunnableVr(
                 mControllerVr,
-                cameraMatrixPose,
                 handlerExecutor
             ),
             try {
@@ -213,7 +210,7 @@ APIRequestUserContent {
         val renderer = APRendererNew(
             glHandler,
             glApi,
-            cameraMatrixPose
+            mControllerVr
         )
 
         glHandler.post(

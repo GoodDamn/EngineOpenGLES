@@ -19,7 +19,8 @@ Java_good_damn_common_matrices_COMatrix4x4_createMatrix(
     JNIEnv *env,
     jobject thiz
 ) {
-    auto* created = new math::COMatrix4x4();
+    auto* created = math::createMatrix();
+    
     math::matrixMakeIdentity(
         created
     );
@@ -35,8 +36,8 @@ Java_good_damn_common_matrices_COMatrix4x4_releaseMatrix(
     jobject thiz,
     jlong ptr
 ) {
-    delete asPointer<math::COMatrix4x4>(
-        ptr
+    math::releaseMatrix(
+        asPointer<float>(ptr)
     );
 }
 extern "C"
@@ -48,15 +49,15 @@ Java_good_damn_common_matrices_COMatrix4x4_multiplyMatrix(
     jlong ptrRight,
     jlong ptrResult
 ) {
-    auto* matrixLeft = asPointer<math::COMatrix4x4>(
+    auto* matrixLeft = asPointer<float>(
         ptrLeft
     );
     
-    auto* matrixRight = asPointer<math::COMatrix4x4>(
+    auto* matrixRight = asPointer<float>(
         ptrRight
     );
     
-    auto* matrixResult = asPointer<math::COMatrix4x4>(
+    auto* matrixResult = asPointer<float>(
         ptrResult
     );
     

@@ -277,9 +277,33 @@ namespace ndk_hello_cardboard {
         );
     }
     
-    void HelloCardboardApp::getPose(
+    void HelloCardboardApp::extractMVPMatrix(
         JNIEnv* env,
-        jfloatArray matrixPoseOut,
+        float* matrixModel,
+        jfloatArray matrixOut
+    ) {
+        Matrix4x4 model;
+        
+        std::memcpy(
+            &model.m,
+            matrixModel,
+            sizeof(model.m)
+        );
+        
+        // float* [16]
+        Matrix4x4 result = mCurrentMatrixProjection *
+            mCurrentMatrixView *
+            model;
+        
+        env->SetFloatArrayRegion(
+            matrixOut,
+            0,
+            16,
+            result.m[0]
+        );
+    }
+    
+    void HelloCardboardApp::setCurrentViewProjectionMatrix(
         jint index_eye
     ) {
         if (meshes.empty()) {
@@ -290,15 +314,12 @@ namespace ndk_hello_cardboard {
             index_eye
         ]->meshRender;
 
-        Matrix4x4 view_matrix = GetMatrixFromGlArray(
+        mCurrentMatrixView = GetMatrixFromGlArray(
             mesh->eye_matrix
         ) * matrixPose * matrixTranslation;
-
-        env->SetFloatArrayRegion(
-                matrixPoseOut,
-                0,
-                16,
-                view_matrix.m[0]
+        
+        mCurrentMatrixProjection = GetMatrixFromGlArray(
+            mesh->projection_matrix
         );
     }
 

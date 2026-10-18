@@ -15,11 +15,12 @@ import good.damn.common.COIRunnableBounds
 import good.damn.common.matrices.COMatrix4x4
 import good.damn.common.utils.COUtilsFile
 import good.damn.engine.ASObject3d
+import good.damn.wrapper.controllers.APControllerVr
 
 class APRendererNew(
     private val glHandler: COHandlerGl,
     private val glApi: GLApi,
-    private val matrixPose: FloatArray
+    private val controller: APControllerVr
 ): COIRunnableBounds {
 
 
@@ -122,8 +123,8 @@ class APRendererNew(
                 vertexAttribute
             );
 
-            val matrixProjection = COMatrix4x4()
-            val matrixModel = COMatrix4x4()
+            val matrixMvp = COMatrix4x4()
+            val mvpMatrix = FloatArray(16)
 
             glHandler.registerCycleTask(
                 object: COIRunnableBounds {
@@ -135,15 +136,14 @@ class APRendererNew(
                             program
                         )
 
-                        /*val mvp = controller.getMVPMatrix(
-                            descriptorMatrixProjection,
-                            descriptorMatrixView,
-                            descriptorMatrixModel
-                        )*/
+                        controller.extractMVPMatrix(
+                            mvpMatrix,
+                            matrixMvp
+                        )
 
                         glApi.setModelMatrix(
                             uniformLocation,
-                            matrixPose
+                            mvpMatrix
                         )
 
                         glApi.putTexture(

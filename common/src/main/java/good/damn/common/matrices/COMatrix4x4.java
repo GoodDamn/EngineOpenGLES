@@ -16,6 +16,10 @@ public final class COMatrix4x4 {
         mPointer = createMatrix();
     }
 
+    public final long getPointer() {
+        return mPointer;
+    }
+
     public final void multiplyMatrix(
         @NonNull final COMatrix4x4 matrixRight,
         @NonNull final COMatrix4x4 result

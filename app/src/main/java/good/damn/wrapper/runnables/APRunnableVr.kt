@@ -6,15 +6,13 @@ import good.damn.wrapper.controllers.APIDrawer
 
 class APRunnableVr(
     private val controllerVr: APControllerVr,
-    private val outMatrixPose: FloatArray,
     private val handlerExecutor: COHandlerGlExecutor
 ): APIDrawer {
 
     override fun onDraw(
         indexEye: Int
     ) {
-        controllerVr.getPose(
-            outMatrixPose,
+        controllerVr.setViewProjectionMatrix(
             indexEye
         )
 

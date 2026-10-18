@@ -36,38 +36,41 @@
 
 namespace ndk_hello_cardboard {
 
-class Matrix4x4 {
- public:
-  float m[4][4];
-
-  // Multiplies two matrices.
-  Matrix4x4 operator*(const Matrix4x4& right);
-
-  // Multiplies a matrix with a vector.
-  std::array<float, 4> operator*(const std::array<float, 4>& vec);
-  
-  void setTranslation(
-      float x,
-      float y,
-      float z
-  );
-  
-};
-
-struct Quatf {
-  float x;
-  float y;
-  float z;
-  float w;
-
-  Quatf(float x_, float y_, float z_, float w_) : x(x_), y(y_), z(z_), w(w_) {}
-
-  Quatf() : x(0), y(0), z(0), w(1) {}
-
-  static Quatf FromXYZW(float q[4]) { return Quatf(q[0], q[1], q[2], q[3]); }
-
-  Matrix4x4 ToMatrix();
-};
+    typedef std::array<float, 4> COVector4;
+    typedef std::array<COVector4, 4> COMatrix4x4;
+    
+    class Matrix4x4 {
+    public:
+        float m[4][4];
+        
+        // Multiplies two matrices.
+        Matrix4x4 operator*(const Matrix4x4 &right);
+        
+        // Multiplies a matrix with a vector.
+        std::array<float, 4> operator*(const std::array<float, 4> &vec);
+        
+        void setTranslation(
+            float x,
+            float y,
+            float z
+        );
+        
+    };
+    
+    struct Quatf {
+        float x;
+        float y;
+        float z;
+        float w;
+        
+        Quatf(float x_, float y_, float z_, float w_) : x(x_), y(y_), z(z_), w(w_) {}
+        
+        Quatf() : x(0), y(0), z(0), w(1) {}
+        
+        static Quatf FromXYZW(float q[4]) { return Quatf(q[0], q[1], q[2], q[3]); }
+        
+        Matrix4x4 ToMatrix();
+    };
 
 /**
  * Converts an array of floats to a matrix.
@@ -75,7 +78,7 @@ struct Quatf {
  * @param vec GL array
  * @return Obtained matrix
  */
-Matrix4x4 GetMatrixFromGlArray(float* vec);
+    Matrix4x4 GetMatrixFromGlArray(float *vec);
 
 /**
  * Construct a translation matrix.
@@ -83,7 +86,7 @@ Matrix4x4 GetMatrixFromGlArray(float* vec);
  * @param translation Translation array
  * @return Obtained matrix
  */
-Matrix4x4 GetTranslationMatrix(const std::array<float, 3>& translation);
+    Matrix4x4 GetTranslationMatrix(const std::array<float, 3> &translation);
 
 /**
  * Computes the angle between two vectors.
@@ -92,15 +95,15 @@ Matrix4x4 GetTranslationMatrix(const std::array<float, 3>& translation);
  * @param vec2 Second vector
  * @return Angle between the vectors
  */
-float AngleBetweenVectors(const std::array<float, 4>& vec1,
-                          const std::array<float, 4>& vec2);
+    float AngleBetweenVectors(const std::array<float, 4> &vec1,
+                              const std::array<float, 4> &vec2);
 
 /**
  * Gets system boot time in nanoseconds.
  *
  * @return System boot time in nanoseconds
  */
-int64_t GetBootTimeNano();
+    int64_t GetBootTimeNano();
 
 /**
  * Checks for OpenGL errors, and crashes if one has occurred.  Note that this
@@ -110,7 +113,7 @@ int64_t GetBootTimeNano();
  * @param line Line number
  * @param label Error label
  */
-void CheckGlError(const char* file, int line, const char* label);
+    void CheckGlError(const char *file, int line, const char *label);
 
 #define CHECKGLERROR(label) CheckGlError(__FILE__, __LINE__, label)
 
