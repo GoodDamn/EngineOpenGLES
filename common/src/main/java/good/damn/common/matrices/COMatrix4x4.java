@@ -1,7 +1,5 @@
 package good.damn.common.matrices;
 
-import android.opengl.Matrix;
-
 import androidx.annotation.NonNull;
 
 public final class COMatrix4x4 {
@@ -33,7 +31,7 @@ public final class COMatrix4x4 {
         releaseMatrix(mPointer);
     }
 
-    public final long getPointer() {
+    public final long getPointerToData() {
         return getPointerToData(
             mPointer
         );

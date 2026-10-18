@@ -95,7 +95,7 @@ public final class APControllerVr {
         extractMVPMatrix(
             mRef,
             matrixPoseOut,
-            matrixModel.getPointer()
+            matrixModel.getPointerToData()
         );
     }
 

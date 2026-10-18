@@ -129,18 +129,6 @@ class APRendererNew(
                 0f,
                 0f
             );
-
-            matrixModel.setScale(
-                1.0f,
-                1.0f,
-                1.0f
-            );
-
-            matrixModel.setPosition(
-                0.0f,
-                0.0f,
-                0.0f
-            );
             matrixModel.invalidateScaleRotation();
             matrixModel.invalidatePosition();
 

@@ -71,7 +71,7 @@ Java_good_damn_common_matrices_COMatrix4x4_multiplyMatrix(
 
 extern "C"
 JNIEXPORT jlong JNICALL
-Java_good_damn_common_matrices_COMatrix4x4_getPointerToData(
+Java_good_damn_common_matrices_COMatrix4x4_getPointerToData__J(
     JNIEnv *env,
     jobject thiz,
     jlong ptr

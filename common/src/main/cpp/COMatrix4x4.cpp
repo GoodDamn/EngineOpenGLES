@@ -6,6 +6,9 @@
 
 COMatrix4x4::COMatrix4x4() {
     matrix = new float[math::ROWS * math::COLUMNS];
+    position = {.0f, .0f, .0f};
+    rotation = {.0f, .0f, .0f};
+    scale = {1.0f, 1.0f, 1.0f};
 }
 
 COMatrix4x4::~COMatrix4x4() {
