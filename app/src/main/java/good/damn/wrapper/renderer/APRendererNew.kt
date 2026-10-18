@@ -123,7 +123,27 @@ class APRendererNew(
                 vertexAttribute
             );
 
-            val matrixMvp = COMatrix4x4()
+            val matrixModel = COMatrix4x4()
+            matrixModel.setRotationRadians(
+                90f,
+                0f,
+                0f
+            );
+
+            matrixModel.setScale(
+                1.0f,
+                1.0f,
+                1.0f
+            );
+
+            matrixModel.setPosition(
+                0.0f,
+                0.0f,
+                0.0f
+            );
+            matrixModel.invalidateScaleRotation();
+            matrixModel.invalidatePosition();
+
             val mvpMatrix = FloatArray(16)
 
             glHandler.registerCycleTask(
@@ -138,7 +158,7 @@ class APRendererNew(
 
                         controller.extractMVPMatrix(
                             mvpMatrix,
-                            matrixMvp
+                            matrixModel
                         )
 
                         glApi.setModelMatrix(
