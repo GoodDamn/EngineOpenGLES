@@ -6,7 +6,6 @@
 
 namespace math {
     
-    
     float* createMatrix() {
         return new float[math::ROWS * math::COLUMNS];
     }
