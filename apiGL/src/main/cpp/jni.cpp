@@ -336,15 +336,7 @@ Java_good_damn_apigl_GLApi_createTexture(
         texture
     );
 }
-extern "C"
-JNIEXPORT void JNICALL
-Java_good_damn_apigl_GLApi_setCullface(
-    JNIEnv *env,
-    jobject thiz,
-    jlong api
-) {
-    extractApi(api)->setCullface();
-}
+
 extern "C"
 JNIEXPORT void JNICALL
 Java_good_damn_apigl_GLApi_putTexture(
@@ -368,4 +360,54 @@ Java_good_damn_apigl_GLApi_putTexture(
         uniform_texture,
         t
     );
+}
+
+extern "C"
+JNIEXPORT jlong JNICALL
+Java_good_damn_apigl_GLApi_nCreateCullface(
+    JNIEnv *env,
+    jobject thiz,
+    jlong api,
+    jbyte mode,
+    jbyte fron_face
+) {
+    return descriptor(
+        extractApi(api)->createCullface(
+            mode,
+            fron_face
+        )
+    );
+}
+extern "C"
+JNIEXPORT void JNICALL
+Java_good_damn_apigl_GLApi_nSetCullface(
+    JNIEnv *env,
+    jobject thiz,
+    jlong api,
+    jlong reference
+) {
+    auto* cullface = asPointer<APICullface>(
+        reference
+    );
+    
+    if (cullface == nullptr) {
+        return;
+    }
+    
+    extractApi(api)->setCullface(
+        cullface
+    );
+}
+extern "C"
+JNIEXPORT void JNICALL
+Java_good_damn_apigl_GLApi_releaseCullface(
+    JNIEnv *env,
+    jobject thiz,
+    jlong reference
+) {
+    auto* cullface = asPointer<APICullface>(
+        reference
+    );
+    
+    delete cullface;
 }

@@ -378,20 +378,6 @@ APITexture* APIOpengl::createTexture(
     return outTexture;
 }
 
-void APIOpengl::setCullface() {
-    glEnable(
-        GL_CULL_FACE
-    );
-    
-    glCullFace(
-        GL_BACK
-    );
-    
-    glFrontFace(
-        GL_CW
-    );
-}
-
 void APIOpengl::putTexture(
     GLint uniformTexture,
     APITexture* texture
@@ -408,5 +394,29 @@ void APIOpengl::putTexture(
     glUniform1i(
         uniformTexture,
         texture->activeSlot
+    );
+}
+
+APICullface *APIOpengl::createCullface(
+    uint8_t mode,
+    uint8_t frontFace
+) {
+    APICullface* cullface = new APICullface;
+    
+    cullface->mode = mCullfaceModes[mode];
+    cullface->frontFace = mFrontFaces[frontFace];
+    
+    return cullface;
+}
+
+void APIOpengl::setCullface(
+    APICullface *cullface
+) {
+    glCullFace(
+        cullface->mode
+    );
+    
+    glFrontFace(
+        cullface->frontFace
     );
 }

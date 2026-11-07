@@ -72,6 +72,26 @@ public final class GLApi {
         );
     }
 
+    public final long createCullface(
+        byte mode,
+        byte frontFace
+    ) {
+        return nCreateCullface(
+            mApiRef,
+            mode,
+            frontFace
+        );
+    }
+
+    public final void setCullface(
+        long reference
+    ) {
+        nSetCullface(
+            mApiRef,
+            reference
+        );
+    }
+
     public final void useProgram(
         final int program
     ) {
@@ -112,10 +132,6 @@ public final class GLApi {
             mApiRef,
             fileDescriptor
         );
-    }
-
-    public final void setCullface() {
-        setCullface(mApiRef);
     }
 
     public final void putTexture(
@@ -185,8 +201,15 @@ public final class GLApi {
         int[] indices
     );
 
-    private native void setCullface(
-        long api
+    private native void nSetCullface(
+        long api,
+        long reference
+    );
+
+    private native long nCreateCullface(
+        long api,
+        byte mode,
+        byte fronFace
     );
 
     private native long createTexture(
@@ -198,6 +221,10 @@ public final class GLApi {
         long api,
         long texture,
         int uniformTexture
+    );
+
+    public native void releaseCullface(
+        long reference
     );
 
     public native void releaseBinderAttribute(

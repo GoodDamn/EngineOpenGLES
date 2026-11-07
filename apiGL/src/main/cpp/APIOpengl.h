@@ -11,8 +11,20 @@
 #include "APIBinderAttribute.h"
 #include "APITexture.h"
 #include "APIVertexArray.h"
+#include "APICullface.h"
 
 class APIOpengl {
+private:
+    GLenum mFrontFaces[2] {
+        GL_CW,
+        GL_CCW
+    };
+    
+    GLenum mCullfaceModes[2] {
+        GL_BACK,
+        GL_FRONT
+    };
+    
 public:
 
     static GLuint createShader(
@@ -24,8 +36,6 @@ public:
         const char* srcVertex,
         const char* srcFragment
     );
-    
-    void setCullface();
     
     void putTexture(
         GLint uniformTexture,
@@ -72,6 +82,15 @@ public:
     
     APITexture* createTexture(
         int fileDescriptor
+    );
+    
+    APICullface* createCullface(
+        uint8_t mode,
+        uint8_t frontFace
+    );
+    
+    void setCullface(
+        APICullface* cullface
     );
 };
 

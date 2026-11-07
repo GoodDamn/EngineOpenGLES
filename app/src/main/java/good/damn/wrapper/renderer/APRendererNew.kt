@@ -34,6 +34,16 @@ class APRendererNew(
             2, // normal
         )
 
+        val cullfaceMeshes = glApi.createCullface(
+            0, // GL_BACK
+            0 // GL_CW
+        )
+
+        val cullfaceSkySphere = glApi.createCullface(
+            1, // GL_FRONT
+            0 // GL_CW
+        )
+
         val binderAttribute = glApi.createBinderAttribute(
             attrs
         )
@@ -87,33 +97,88 @@ class APRendererNew(
             attrs
         )
 
-        val file = ParcelFileDescriptor.open(
+        val textureSky = ParcelFileDescriptor.open(
             COUtilsFile.getPublicFile(
                 "textures/sky/sky.jpg"
             ),
             ParcelFileDescriptor.MODE_READ_ONLY
+        ).run {
+            val texture = glApi.createTexture(
+                fd
+            )
+            close()
+            texture
+        }
+
+        val textureTerrain = ParcelFileDescriptor.open(
+            COUtilsFile.getPublicFile(
+                "textures/terrain/terrain.jpg"
+            ),
+            ParcelFileDescriptor.MODE_READ_ONLY
+        ).run {
+            val texture = glApi.createTexture(
+                fd
+            )
+            close()
+            texture
+        }
+
+        val matrixModelSky = COMatrix4x4()
+        matrixModelSky.setRotationRadians(
+            90f,
+            0f,
+            0f
         );
+        matrixModelSky.invalidateScaleRotation();
+        matrixModelSky.invalidatePosition();
 
-        val texture = glApi.createTexture(
-            file.fd
-        )
+        val matrixModelTerrain = COMatrix4x4()
+        matrixModelTerrain.setRotationRadians(
+            90f,
+            0f,
+            0f
+        );
+        matrixModelTerrain.invalidateScaleRotation();
+        matrixModelTerrain.invalidatePosition();
 
-        file.close()
+        val mvpMatrix = FloatArray(16)
 
-        glApi.setCullface();
-
-        ASObject3d.createFromFile(
+        val descriptorVertexArraySky = ASObject3d.createFromFile(
             COUtilsFile.getPublicFile(
                 "objs/sphere.fbx"
             )
-        )?.get(0)?.apply {
+        )?.get(0)?.run {
             val indices = rawIndices
-                ?: return
+                ?: return@run null
 
             val vertices = rawVertices
-                ?: return
+                ?: return@run null
 
-            val descriptorVertexArray = glApi.createVertexArray(
+            val desc = glApi.createVertexArray(
+                vertexAttribute,
+                vertices,
+                indices
+            )
+
+            /*glApi.releaseVertexAttribute(
+                vertexAttribute
+            );*/
+
+            return@run desc
+        }
+
+        val descriptorVertexArrayTerrain = ASObject3d.createFromFile(
+            COUtilsFile.getPublicFile(
+                "objs/terrain.fbx"
+            )
+        )?.get(0)?.run {
+            val indices = rawIndices
+                ?: return@run null
+
+            val vertices = rawVertices
+                ?: return@run null
+
+            val desc = glApi.createVertexArray(
                 vertexAttribute,
                 vertices,
                 indices
@@ -123,51 +188,69 @@ class APRendererNew(
                 vertexAttribute
             );
 
-            val matrixModel = COMatrix4x4()
-            matrixModel.setRotationRadians(
-                90f,
-                0f,
-                0f
-            );
-            matrixModel.invalidateScaleRotation();
-            matrixModel.invalidatePosition();
+            return@run desc
+        }
 
-            val mvpMatrix = FloatArray(16)
+        glHandler.registerCycleTask(
+            object: COIRunnableBounds {
+                override fun run(
+                    width: Int,
+                    height: Int
+                ) {
+                    glApi.useProgram(
+                        program
+                    )
 
-            glHandler.registerCycleTask(
-                object: COIRunnableBounds {
-                    override fun run(
-                        width: Int,
-                        height: Int
-                    ) {
-                        glApi.useProgram(
-                            program
-                        )
+                    controller.extractMVPMatrix(
+                        mvpMatrix,
+                        matrixModelSky
+                    )
 
-                        controller.extractMVPMatrix(
-                            mvpMatrix,
-                            matrixModel
-                        )
-
+                    descriptorVertexArraySky?.apply {
                         glApi.setModelMatrix(
                             uniformLocation,
                             mvpMatrix
                         )
 
                         glApi.putTexture(
-                            texture,
+                            textureSky,
                             uniformTexture
                         )
 
+                        glApi.setCullface(
+                            cullfaceSkySphere
+                        )
+
                         glApi.drawMesh(
-                            descriptorVertexArray,
+                            this,
                             GLES30.GL_TRIANGLES
                         )
                     }
 
+                    descriptorVertexArrayTerrain?.apply {
+                        glApi.setModelMatrix(
+                            uniformLocation,
+                            mvpMatrix
+                        )
+
+                        glApi.putTexture(
+                            textureTerrain,
+                            uniformTexture
+                        )
+
+                        glApi.setCullface(
+                            cullfaceMeshes
+                        )
+
+                        glApi.drawMesh(
+                            this,
+                            GLES30.GL_TRIANGLES
+                        )
+                    }
                 }
-            )
-        }
+
+            }
+        )
 
         catchError(5)
 
