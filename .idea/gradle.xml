@@ -9,19 +9,19 @@
         <option name="gradleJvm" value="#GRADLE_LOCAL_JAVA_HOME" />
         <option name="modules">
           <set>
-            <option value="$PROJECT_DIR$" />
-            <option value="$PROJECT_DIR$/apiGL" />
-            <option value="$PROJECT_DIR$/app" />
-            <option value="$PROJECT_DIR$/common" />
-            <option value="$PROJECT_DIR$/engine" />
-            <option value="$PROJECT_DIR$/hud" />
-            <option value="$PROJECT_DIR$/ia3d" />
-            <option value="$PROJECT_DIR$/iassimp" />
-            <option value="$PROJECT_DIR$/imap" />
-            <option value="$PROJECT_DIR$/logic" />
-            <option value="$PROJECT_DIR$/script" />
-            <option value="$PROJECT_DIR$/sdk" />
-            <option value="$PROJECT_DIR$/vr" />
+            <option value="/var/home/gooddamn/AndroidStudioProjects/EngineOpenGLES" />
+            <option value="/var/home/gooddamn/AndroidStudioProjects/EngineOpenGLES/apiGL" />
+            <option value="/var/home/gooddamn/AndroidStudioProjects/EngineOpenGLES/app" />
+            <option value="/var/home/gooddamn/AndroidStudioProjects/EngineOpenGLES/common" />
+            <option value="/var/home/gooddamn/AndroidStudioProjects/EngineOpenGLES/engine" />
+            <option value="/var/home/gooddamn/AndroidStudioProjects/EngineOpenGLES/hud" />
+            <option value="/var/home/gooddamn/AndroidStudioProjects/EngineOpenGLES/ia3d" />
+            <option value="/var/home/gooddamn/AndroidStudioProjects/EngineOpenGLES/iassimp" />
+            <option value="/var/home/gooddamn/AndroidStudioProjects/EngineOpenGLES/imap" />
+            <option value="/var/home/gooddamn/AndroidStudioProjects/EngineOpenGLES/logic" />
+            <option value="/var/home/gooddamn/AndroidStudioProjects/EngineOpenGLES/script" />
+            <option value="/var/home/gooddamn/AndroidStudioProjects/EngineOpenGLES/sdk" />
+            <option value="/var/home/gooddamn/AndroidStudioProjects/EngineOpenGLES/vr" />
           </set>
         </option>
       </GradleProjectSettings>

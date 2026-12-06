@@ -145,6 +145,16 @@ public final class GLApi {
         );
     }
 
+    public final void setEnabled(
+        boolean isEnabled,
+        short what
+    ) {
+        setEnabled(
+            mApiRef,
+            what,
+            isEnabled
+        );
+    }
 
 
 
@@ -181,6 +191,12 @@ public final class GLApi {
     private native long createBinderAttribute(
         long api,
         int[] attrs
+    );
+
+    private native void setEnabled(
+        long api,
+        short what,
+        boolean isEnabled
     );
 
     private native void useProgram(

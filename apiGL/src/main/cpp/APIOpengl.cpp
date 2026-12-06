@@ -420,3 +420,18 @@ void APIOpengl::setCullface(
         cullface->frontFace
     );
 }
+
+void APIOpengl::setEnabled(
+    unsigned short what,
+    bool isEnabled
+) {
+    if (isEnabled) {
+        glEnable(
+            mCaps[what]
+        );
+    } else {
+        glDisable(
+            mCaps[what]
+        );
+    }
+}

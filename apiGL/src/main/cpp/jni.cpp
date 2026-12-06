@@ -411,3 +411,17 @@ Java_good_damn_apigl_GLApi_releaseCullface(
     
     delete cullface;
 }
+extern "C"
+JNIEXPORT void JNICALL
+Java_good_damn_apigl_GLApi_setEnabled(
+    JNIEnv *env,
+    jobject thiz,
+    jlong api,
+    jshort what,
+    jboolean is_enabled
+) {
+    extractApi(api)->setEnabled(
+        what,
+        is_enabled
+    );
+}

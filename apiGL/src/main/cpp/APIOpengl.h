@@ -25,6 +25,10 @@ private:
         GL_FRONT
     };
     
+    GLenum mCaps[1] {
+        GL_CULL_FACE
+    };
+    
 public:
 
     static GLuint createShader(
@@ -91,6 +95,11 @@ public:
     
     void setCullface(
         APICullface* cullface
+    );
+    
+    void setEnabled(
+        unsigned short what,
+        bool isEnabled
     );
 };
 

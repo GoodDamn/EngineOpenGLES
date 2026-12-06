@@ -16,6 +16,7 @@ import good.damn.common.matrices.COMatrix4x4
 import good.damn.common.utils.COUtilsFile
 import good.damn.engine.ASObject3d
 import good.damn.wrapper.controllers.APControllerVr
+import kotlin.random.Random
 
 class APRendererNew(
     private val glHandler: COHandlerGl,
@@ -34,12 +35,12 @@ class APRendererNew(
             2, // normal
         )
 
-        val cullfaceMeshes = glApi.createCullface(
+        val cullfaceSkySphere = glApi.createCullface(
             0, // GL_BACK
             0 // GL_CW
         )
 
-        val cullfaceSkySphere = glApi.createCullface(
+        val cullfaceMeshes = glApi.createCullface(
             1, // GL_FRONT
             0 // GL_CW
         )
@@ -129,17 +130,29 @@ class APRendererNew(
             0f,
             0f
         );
+        matrixModelSky.setScale(
+            50.0f,
+            50.0f,
+            50.0f
+        )
         matrixModelSky.invalidateScaleRotation();
         matrixModelSky.invalidatePosition();
 
         val matrixModelTerrain = COMatrix4x4()
         matrixModelTerrain.setRotationRadians(
-            90f,
+            0f,
             0f,
             0f
         );
-        matrixModelTerrain.invalidateScaleRotation();
+
+        matrixModelTerrain.setPosition(
+            0f,
+            0f,
+            0f
+        )
+
         matrixModelTerrain.invalidatePosition();
+        matrixModelTerrain.invalidateScaleRotation();
 
         val mvpMatrix = FloatArray(16)
 
@@ -160,16 +173,12 @@ class APRendererNew(
                 indices
             )
 
-            /*glApi.releaseVertexAttribute(
-                vertexAttribute
-            );*/
-
             return@run desc
         }
 
         val descriptorVertexArrayTerrain = ASObject3d.createFromFile(
             COUtilsFile.getPublicFile(
-                "objs/terrain.fbx"
+                "objs/sphere.fbx"
             )
         )?.get(0)?.run {
             val indices = rawIndices
@@ -217,6 +226,11 @@ class APRendererNew(
                             uniformTexture
                         )
 
+                        glApi.setEnabled(
+                            true,
+                            0 // CULL_FACE
+                        )
+
                         glApi.setCullface(
                             cullfaceSkySphere
                         )
@@ -227,6 +241,11 @@ class APRendererNew(
                         )
                     }
 
+                    controller.extractMVPMatrix(
+                        mvpMatrix,
+                        matrixModelTerrain
+                    )
+
                     descriptorVertexArrayTerrain?.apply {
                         glApi.setModelMatrix(
                             uniformLocation,
@@ -236,6 +255,11 @@ class APRendererNew(
                         glApi.putTexture(
                             textureTerrain,
                             uniformTexture
+                        )
+
+                        glApi.setEnabled(
+                            true,
+                            0 // CULL_FACE
                         )
 
                         glApi.setCullface(
@@ -251,29 +275,5 @@ class APRendererNew(
 
             }
         )
-
-        catchError(5)
-
-
-        glDepthFunc(
-            GL_LESS
-        )
-
-        glCullFace(
-            GL_BACK
-        )
-
-    }
-
-    private inline fun catchError(
-        ind: Int
-    ) {
-        while (true) {
-            val i = glGetError()
-            if (i == GL_NO_ERROR) {
-                break
-            }
-            Log.d("APRendererEditor", "run: ERROR$ind: ${i.toString(16)}")
-        }
     }
 }
