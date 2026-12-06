@@ -10,6 +10,9 @@ import android.opengl.GLES30
 import android.os.ParcelFileDescriptor
 import android.util.Log
 import good.damn.apigl.GLApi
+import good.damn.apigl.enums.GLEnumCullfaceModes
+import good.damn.apigl.enums.GLEnumDefinitions
+import good.damn.apigl.enums.GLEnumFrontFaceModes
 import good.damn.common.COHandlerGl
 import good.damn.common.COIRunnableBounds
 import good.damn.common.matrices.COMatrix4x4
@@ -36,13 +39,13 @@ class APRendererNew(
         )
 
         val cullfaceSkySphere = glApi.createCullface(
-            0, // GL_BACK
-            0 // GL_CW
+            GLEnumCullfaceModes.BACK, // GL_BACK
+            GLEnumFrontFaceModes.CLOCK_WISE // GL_CW
         )
 
         val cullfaceMeshes = glApi.createCullface(
-            1, // GL_FRONT
-            0 // GL_CW
+            GLEnumCullfaceModes.FRONT, // GL_FRONT
+            GLEnumFrontFaceModes.CLOCK_WISE // GL_CW
         )
 
         val binderAttribute = glApi.createBinderAttribute(
@@ -148,7 +151,7 @@ class APRendererNew(
         matrixModelTerrain.setPosition(
             0f,
             0f,
-            0f
+            2f
         )
 
         matrixModelTerrain.invalidatePosition();
@@ -228,7 +231,7 @@ class APRendererNew(
 
                         glApi.setEnabled(
                             true,
-                            0 // CULL_FACE
+                            GLEnumDefinitions.CULL_FACE
                         )
 
                         glApi.setCullface(
@@ -259,7 +262,7 @@ class APRendererNew(
 
                         glApi.setEnabled(
                             true,
-                            0 // CULL_FACE
+                            GLEnumDefinitions.CULL_FACE
                         )
 
                         glApi.setCullface(

@@ -2,6 +2,10 @@ package good.damn.apigl;
 
 import androidx.annotation.NonNull;
 
+import good.damn.apigl.enums.GLEnumCullfaceModes;
+import good.damn.apigl.enums.GLEnumDefinitions;
+import good.damn.apigl.enums.GLEnumFrontFaceModes;
+
 public final class GLApi {
 
     static {
@@ -73,13 +77,13 @@ public final class GLApi {
     }
 
     public final long createCullface(
-        byte mode,
-        byte frontFace
+        @NonNull final GLEnumCullfaceModes mode,
+        @NonNull final GLEnumFrontFaceModes frontFace
     ) {
         return nCreateCullface(
             mApiRef,
-            mode,
-            frontFace
+            mode.getId$apiGL_debug(),
+            frontFace.getId$apiGL_debug()
         );
     }
 
@@ -147,11 +151,11 @@ public final class GLApi {
 
     public final void setEnabled(
         boolean isEnabled,
-        short what
-    ) {
+        @NonNull final GLEnumDefinitions what
+        ) {
         setEnabled(
             mApiRef,
-            what,
+            what.getId$apiGL_debug(),
             isEnabled
         );
     }
