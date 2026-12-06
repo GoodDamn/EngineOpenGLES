@@ -5,6 +5,7 @@ import androidx.annotation.NonNull;
 import good.damn.apigl.enums.GLEnumCullfaceModes;
 import good.damn.apigl.enums.GLEnumDefinitions;
 import good.damn.apigl.enums.GLEnumFrontFaceModes;
+import good.damn.apigl.models.GLMAttributes;
 
 public final class GLApi {
 
@@ -58,21 +59,21 @@ public final class GLApi {
     }
 
     public final long createVertexAttribute(
-        @NonNull final int[] attrs
+        @NonNull final GLMAttributes attrs
     ) {
         return createVertexAttribute(
             mApiRef,
-            attrs
+            attrs.getAttrsId$apiGL_debug()
         );
     }
 
 
     public final long createBinderAttribute(
-        @NonNull final int[] attrs
-    ) {
+        @NonNull final GLMAttributes attrs
+        ) {
         return createBinderAttribute(
             mApiRef,
-            attrs
+            attrs.getAttrsId$apiGL_debug()
         );
     }
 

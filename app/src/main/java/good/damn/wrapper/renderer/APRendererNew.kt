@@ -13,6 +13,7 @@ import good.damn.apigl.GLApi
 import good.damn.apigl.enums.GLEnumCullfaceModes
 import good.damn.apigl.enums.GLEnumDefinitions
 import good.damn.apigl.enums.GLEnumFrontFaceModes
+import good.damn.apigl.models.GLMAttributes
 import good.damn.common.COHandlerGl
 import good.damn.common.COIRunnableBounds
 import good.damn.common.matrices.COMatrix4x4
@@ -32,20 +33,20 @@ class APRendererNew(
         width: Int,
         height: Int
     ) {
-        val attrs = intArrayOf(
-            0, // position
-            1, // texture coords
-            2, // normal
-        )
+        val attrs = GLMAttributes.Builder()
+            .setPosition()
+            .setTextureCoordinates()
+            .setNormals()
+            .build()
 
         val cullfaceSkySphere = glApi.createCullface(
-            GLEnumCullfaceModes.BACK, // GL_BACK
-            GLEnumFrontFaceModes.CLOCK_WISE // GL_CW
+            GLEnumCullfaceModes.BACK,
+            GLEnumFrontFaceModes.CLOCK_WISE
         )
 
         val cullfaceMeshes = glApi.createCullface(
-            GLEnumCullfaceModes.FRONT, // GL_FRONT
-            GLEnumFrontFaceModes.CLOCK_WISE // GL_CW
+            GLEnumCullfaceModes.FRONT,
+            GLEnumFrontFaceModes.CLOCK_WISE
         )
 
         val binderAttribute = glApi.createBinderAttribute(
